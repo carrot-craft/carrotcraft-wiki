@@ -219,8 +219,9 @@ You can use 5 classes from the start: Civilian, Miner, Lumberjack, Warrior, and 
 | Lumberjack | Free | Stone Axe with Efficiency I. Logs drop double. When you use the ability, each axe hit reduces the enemy's armor durability by 20 for 10 seconds (every 45 seconds) |
 | Enchanter | 1,000 | Double experience. 30% chance to get 1 of the spent levels back when enchanting. Using the bottle gives nearby teammates 1.25x experience for 30 seconds (every 120 seconds) |
 | Alchemist | 1,000 | Can place a brewing stand that only you can open. Brews faster. A book that produces potion ingredients every 90 seconds. Teammates cannot break the stand; enemies can break it or right-click it (the contents and the stand drop on the spot, and only the owner can pick up the stand) |
-| Transporter | 1,000 | Place 2 Quartz teleporters to make a pair, and teammates can sneak on one to move to the other. If an enemy breaks or right-clicks one, the whole pair is destroyed |
+| Transporter | 1,000 | Place 2 Quartz teleporters to make a pair, and teammates can sneak on one to move to the other. If an enemy breaks or right-clicks one, the whole pair is destroyed. If the placer is killed, their teleporters disappear. When a teammate uses one, the placer gets a little experience |
 | Handyman | 1,000 | Wooden Pickaxe with Efficiency I. Damaging an enemy Nexus has a chance to heal your own Nexus (Phase II 25%, III 20%, IV 15%, V 10%; heals 2 in Phase V). Can raise it up to 100 |
+| Hornist | 1,000 | Carries 4 goat horns (Ponder, Sing, Admire, Call). Left-click switches (Bedrock: right-click while sneaking) and right-click blows it. After blowing you cannot move for 3 seconds, then the effect reaches everyone within 15 blocks, through walls and blocks, including yourself. Ponder: Regeneration I for 20 s to allies. Sing: Speed I for 25 s to allies. Admire: Weakness I for 10 s to enemies. Call: Slowness II for 15 s to enemies. The cooldown is 45 seconds, shared by all four. Anyone who already has the same effect at the same or a higher level is left as is |
 
 </Accordion>
 <Accordion title="Combat Classes">
@@ -229,7 +230,7 @@ You can use 5 classes from the start: Civilian, Miner, Lumberjack, Warrior, and 
 |---|---|---|
 | Warrior | Free | Always deals 1 extra melee damage. Blaze Powder adds 1 more for 15 seconds (you also take more damage) |
 | Archer | Free | Bow damage is increased by half a heart, and arrows are not used up. Left-click the bow to switch between normal arrows, Arrow Rain, and Poison Arrows (45 seconds after use) |
-| Berserker | 1,500 | Max health increases with each kill and decreases when you die. A Netherite Ingot makes you enraged for 20 seconds: you get faster, and Immobilizer and Swapper no longer affect you |
+| Berserker | 1,500 | Max health starts at 7 hearts, increases with each kill (the added hearts are not healed), and decreases when you die. A Netherite Ingot makes you enraged for 20 seconds: you get faster, and Immobilizer and Swapper no longer affect you |
 | Pyro | 1,500 | Permanent Fire Resistance. Melee hits have a 37% chance to set enemies on fire, and arrows become fire arrows. A fireball burns nearby enemies and gives teammates Fire Resistance |
 | Thor | 1,500 | Swing the Golden Axe to strike nearby enemies with lightning (5 damage, ignoring armor). You get Resistance I for 20 seconds |
 | Mercenary | 1,500 | A Skeleton Skull marks one enemy for 10 seconds. The marked enemy glows and takes 25% more damage from your teammates |
@@ -242,13 +243,14 @@ You can use 5 classes from the start: Civilian, Miner, Lumberjack, Warrior, and 
 | Acrobat | 1,500 | Can jump once more in the air (every 10 seconds). Takes no fall damage. Carries a bow and arrows |
 | Scout | 1,500 | Pulled to where the fishing rod hook lands on the ground. While holding the rod, fall damage is halved. Cannot be used for 5 seconds after you hit or get hit |
 | Assassin | 1,500 | A feather makes you leap far and become invisible for 6 seconds (your armor comes off). Invisibility ends when you take damage, break a block, or hit a nexus. Killing an enemy while invisible shortens the cooldown. Takes no fall damage |
+| Rabbit | 1,500 | You are always faster, depending on how many enemies are inside your own team's base (1-3: Speed I, 4 or more: Speed II). When an enemy hits you, that enemy gets Slowness I for 3 seconds and Glowing for 5 seconds (once per 15 seconds for the same enemy) |
 
 </Accordion>
 <Accordion title="Defense and Disruption Classes">
 
 | Class | Points | Description |
 |---|---|---|
-| Defender | 2,000 | Within 20 blocks of your own Nexus you regenerate, and you gain more health the lower the Nexus is. Within 50 blocks, Green Dye takes you back to the Nexus. Prismarine placed on the floor warns you when an enemy comes near (teammates cannot pick it up) |
+| Defender | 2,000 | Within 20 blocks of your own Nexus you regenerate, and you gain more health the lower the Nexus is. Within 50 blocks, Green Dye takes you back to the Nexus. Prismarine placed on the floor warns you when an enemy comes near (teammates cannot pick it up; it disappears if you switch class). Killing an enemy near your own Nexus gives 10 experience. On Vanilla, you return to the front of the enchanting table |
 | Immobilizer | 2,000 | Freezes an enemy within 6 blocks that you are looking at for 4 seconds, and you cannot move for the same time (every 30 seconds). Does not work on an enraged Berserker |
 | Swapper | 2,000 | Swaps positions with an enemy within 16 blocks that you are looking at. Can only be used while standing on the ground (every 20 seconds) |
 | Scorpio | 2,000 | Throws a star. Right-click pulls the enemy it hits in front of you, and left-click launches you toward the teammate it hits (every 3 seconds). You and the pulled enemy take no fall damage for 10 seconds |
@@ -271,7 +273,7 @@ Bedrock Edition cannot distinguish between right-click and left-click. Abilities
 From Phase IV, a boss appears on maps that have a boss location. It is one of Celariel the Ice Golem, Firwen the Fire Golem, or the Wither. On Vanilla, the boss waits in a room in the sky, and you fly there through the End Portal in the cave.
 
 - While a boss is alive, its remaining health is shown in its name, and nearby players see a boss bar.
-- When killed, it drops a <Item img="/items/nether_star.png" name="Boss's Blessing" />, and one is given to everyone on the team that picks it up. Right-click it to choose one reward. Rewards are Non-transferable and exceed the gear limits.
+- When killed, a <Item img="/items/nether_star.png" name="Boss's Blessing" /> is given to everyone on the team that dealt the most damage to the boss (on a tie, the team that landed the final blow). Right-click it to choose one reward. Rewards are Non-transferable and exceed the gear limits.
 - To leave, step into a Nether portal in the room and you return to your own spawn.
 - A killed boss appears again after 10 minutes. The gates stay closed until then.
 
@@ -308,12 +310,17 @@ You earn ANNI points when an official game ends. Points are used to unlock class
 | Action | Points |
 |---|---|
 | Kill an enemy | 3 |
+| Kill an enemy near your own team's Nexus | 3 more, on top of the kill |
+| Assist: kill an enemy a teammate hit | 1.5 |
 | Damage a Nexus once | 1 (2 in Phase V) |
 | Destroy a Nexus (the final hit) | 20 |
-| Your team kills the boss | 25 (everyone on the team) |
+| Your team kills the boss | 50 (everyone on the team) |
+| Gain an experience level (only levels above your highest in that game) | 0.5 per level |
 | Win | 100 |
 | Remaining health of the winning team's Nexus | 1 per health point |
 | Stay in the game until the end | 20 |
+
+Fractions such as 0.5 are rounded once, on your game total.
 
 Winning and staying to the end are worth the most, so the surest way to earn points is to stay in the game and play to win with your team. You can view stats and rankings from the menu, or with `/anni stats` and `/anni top`. Games in custom rooms do not count toward points or stats.
 
