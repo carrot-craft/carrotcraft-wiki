@@ -1,65 +1,405 @@
 ---
 title: Fishing Guide
-description: Catch fish, sell them, and complete the journal
+description: Catch fish, sell them, and level up your rod
 icon: fish
 ---
 
 import { Callout } from 'fumadocs-ui/components/callout';
-import { Cards, Card } from 'fumadocs-ui/components/card';
 import { Step, Steps } from 'fumadocs-ui/components/steps';
-import { Fish, CircleDollarSign, BookOpen, Trophy } from 'lucide-react';
+import { Accordions, Accordion } from 'fumadocs-ui/components/accordion';
 
-<Callout type="info" title="Enjoy fishing">
-Every custom fish has a rarity and size. Rare and large fish can sell for more and fill your journal.
+<Callout type="info" title="What fishing gives you">
+Sell your catch in the `/fishing` menu for money (CC). Each rod levels up on its own, and the higher it goes, the more often rare and large fish bite. Every species you catch is kept in your fish book. All you need is an ordinary fishing rod.
 </Callout>
-
-## What you can do
-
-<Cards>
-  <Card icon={<Fish />} title="Catch fish" description="Use a fishing rod at any suitable waterside." />
-  <Card icon={<CircleDollarSign />} title="Sell fish" description="Sell catches for money; size can affect value." />
-  <Card icon={<BookOpen />} title="Fill the journal" description="Track discovered fish and hunt for missing entries." />
-</Cards>
 
 ## Getting started
 
 <Steps>
 <Step>
-### Cast into water
+**Cast into the water**
 
-Right-click with a fishing rod and make sure the bobber is floating.
-
+Hold a normal fishing rod and right-click toward the water. A rod you have cast once is recorded as "Wooden Rod, Lv1". Start growing your fishing rod from there!
 </Step>
 <Step>
-### Reel in when the bobber sinks
+**When something bites, hook it and reel in**
 
-Watch the bubbles and right-click as soon as the bobber dips.
-
+When the bobber sinks, right-click within 2 seconds. Then crouch (or right-click) and stand up to pull the fish in.
 </Step>
 <Step>
-### Check your catch
+**Sell fish with `/fishing`**
 
-Look at the fish name, rarity, and size in your inventory.
-
+Open `/fishing` and choose "Sell fish" to turn your catch into money.
 </Step>
 </Steps>
 
-## Sell fish
+<Callout type="tip" title="First goal">
+Level a wooden rod to Lv10, then [raise its tier](#raising-the-tier). Raising it to an iron rod also fixes the rod's [aptitude](#aptitude). From iron up, you can attach a [type](#types) that suits the spot you fish most.
+</Callout>
 
-```text
-/emf shop
-```
+---
 
-Use the sell GUI. To sell all EMF fish in your inventory:
+## Catching fish
 
-```text
-/emf sellall
-```
+### Waiting
 
-## Journal and bait
+The bobber floats quietly for a while. When a fish approaches, a trail of bubbles appears on the surface. The wait gets shorter as your rod levels up.
 
-| Command | What it does |
+### Hooking
+
+When the bobber sinks, a green "Bite!" appears on screen and a high sound plays. Right-click within 2 seconds to hook the fish. If you are late, it gets away.
+
+### Reeling in
+
+After you hook the fish, a bar appears on screen. Crouching stretches the blue bar to the right, and standing pulls it back left. Right-clicking the rod also stretches it to the right (click repeatedly or hold the button). The gold frame moves left and right with the fish, so keep the tip of the blue bar inside it.
+
+<img
+  src="/images/fishing/bar-reel.png"
+  alt="The reel screen with a blue bar extending from the left. The green line above is filling toward the gold frame on the right"
+  width="620"
+  height="120"
+  style={{ maxWidth: '100%', height: 'auto', borderRadius: '8px' }}
+/>
+
+While the tip of the bar is inside the frame, the green line above grows. While it is outside, the line shrinks.
+
+- When the green line fills, you catch the fish and it goes into your inventory
+- When the green line runs out, the line snaps and the fish escapes
+
+### Reeling tips
+
+<img
+  src="/images/fishing/bar-frame.png"
+  alt="The gold frame moving, shortening the green line above each time"
+  width="620"
+  height="232"
+  style={{ maxWidth: '100%', height: 'auto', borderRadius: '8px' }}
+/>
+
+- For a moment right after you hook the fish, the frame stays still and the green line does not shrink. Use that time to bring the bar to the frame
+- The frame stops, jitters, and bounces off the edges. Watch how it moves and adjust the bar a little at a time
+- Rarer fish have faster frames and take longer to land
+- A higher rod tier gives you a wider frame and a shorter fight
+- The fight ends on the spot if you switch rods, change worlds, or go down
+- If the fight drags on too long, the fish escapes
+- Once the fight has started, the rod loses 1 durability and the bait is used once even if you don't land the fish. You get no rod experience
+
+### When you catch one
+
+- The fish's rarity, name, size, weight, and length are shown
+- The fish flies from the bobber to your hand and goes into your inventory. Legendary, Nushi, and Maboroshi fish splash up and leap high first
+- If your inventory is full, the fish stays at your hand. Only you can pick it up
+- Beating your personal best for a species posts a short message in chat
+- You gain rod experience, and [Fishing skill](/en/docs/skills) experience too
+- A species you catch for the first time is added to your [fish book](#fish-book)
+
+---
+
+## Fishing spots
+
+There are six kinds of spot: seashore, offshore, river, lake, cave, and snowfield. The spot is decided by where the bobber lands.
+
+- Only deep offshore waters hold the huge "Nushi"
+- Some fish appear only at night, and some only in the rain
+- "Maboroshi" fish are even rarer than Nushi. Some of them appear only when the spot, time, weather, and moon all line up
+
+### Move on when the bites dry up
+
+Conditions at each spot change from day to day. The same spot can bite well one day and poorly the next. Now and then a short line appears on screen. If it says the fishing is poor, try another spot.
+
+If you keep fishing the same place, the fish nearby get wary and bite less, and more junk (non-fish items) comes up. This counts every cast at that place, including other players'. It recovers as time passes.
+
+---
+
+## Fish book
+
+Open `/fishing` and choose the fish book (図鑑) to see every species you have caught, sorted by rarity. Each rarity tab shows "species caught / all species".
+
+- Fish you have not caught yet show as "？？？", with no name or picture
+- Fish you have caught show your heaviest and longest records, how many you caught, the day you first caught one, and where it bites (the spot, plus rules such as night or rain)
+- Click a fish to open a detailed view
+
+---
+
+## Selling fish
+
+<Steps>
+<Step>
+**Open `/fishing` and choose "Sell fish"**
+</Step>
+<Step>
+**Put the fish you want to sell into the free slots**
+</Step>
+<Step>
+**Press "Sell"**
+
+You are paid on the spot. There is no fee.
+</Step>
+</Steps>
+
+- The price depends on species, size, variant, stars, and freshness
+- Freshness drops as days pass after you catch the fish, so selling early pays more
+- Junk sells for 0 CC
+- Fish cannot be smelted, and cannot be used in crafting tables or anvils
+
+<Callout type="warn" title="Check before you sell">
+Sold fish cannot be taken back. Move large fish, variant fish, and anything you want to keep into a chest first.
+</Callout>
+
+### Reading a fish
+
+Fish of the same species differ one by one in size, stars, and variant. A fish's description shows the following.
+
+| Line | Meaning |
 |---|---|
-| `/emf journal` | Opens the fish journal |
-| `/emf applybaits` | Applies bait to the held fishing rod |
-Fishing competitions are not currently being held.
+| Rarity | Seven levels: Common, Uncommon, Rare, Epic, Legendary, Nushi, Maboroshi. Later ones are rarer |
+| Size | Fry to Huge. Weight and length are also listed |
+| Stars | 1 to 5. Shown as "Quality" in the description |
+| Variant | Shiny, Golden, Albino, Melanistic, and more. Rare, and they sell high. Frozen appears on snowfields and Glow at night |
+| Freshness | The last line shows the current freshness as a percentage. It refreshes when the fish enters your inventory or when you open a chest or similar |
+| Caught by / date | The name of the angler and the day it was caught |
+
+### Earlier fish
+
+Fish caught in the earlier fishing system (the ones shaped like heads and similar blocks) still sell at the same prices as before, in the same menu.
+
+- There is no deadline for selling them
+- They are not exchanged for new fish
+- You can still wear them on your head, put them in item frames, and put them on armor stands
+
+<Callout type="warn" title="Breaking a placed head">
+A fish head already placed on the ground turns back into the fish item when you break it in survival.
+</Callout>
+
+---
+
+## Growing your rod
+
+A rod grows through three things: level, tier, and type. Each rod also has an aptitude it is born with.
+
+Raising the tier, repairing, and choosing a type are done in the rod screen. Hold the rod in your main hand, open `/fishing`, and choose "View rod".
+
+### Level
+
+Every catch adds rod experience and raises its level. Rarer fish give more experience. Junk gives none.
+
+Each level automatically raises the following abilities. There is nothing to allocate.
+
+- Shorter waits
+- Rare and large fish appear more often
+- Variant fish appear more often
+- The rod breaks less easily
+
+How they grow shifts a little with where you fish, how well you reel, and what you catch. Most of the growth is the same for every ability, so sticking to one style never stops the others from growing.
+
+### Tier
+
+A rod has six tiers. The tier sets the level cap and how many parts you can attach. Raising the tier keeps it the same rod, and the level is kept.
+
+| Tier | Name | Level cap | Part slots | Base durability | Full repair |
+|---|---|---|---|---|---|
+| 1 | Wooden Rod | 10 | 0 | 85 | 40 CC |
+| 2 | Iron Rod | 20 | 1 | 135 | 88 CC |
+| 3 | Gold Rod | 30 | 2 | 185 | 154 CC |
+| 4 | Diamond Rod | 40 | 2 | 265 | 272 CC |
+| 5 | Netherite Rod | 50 | 2 | 365 | 440 CC |
+| 6 | Top Rod | 60 | 2 | 500 | 645 CC |
+
+Full repair is what it costs to fix a rod that has almost no durability left but has not broken yet.
+
+### Raising the tier
+
+Once a rod reaches the level cap of its tier, you can raise it to the next one (Lv10 for a wooden rod). Press "Raise tier" in the rod screen and the required items are taken from your inventory. Raising to an iron rod also fixes the rod's [aptitude](#aptitude).
+
+| Tier raised to | Required |
+|---|---|
+| 2 Iron Rod | 2,000 CC, 64 iron blocks |
+| 3 Gold Rod | 2,500 CC, 64 gold blocks |
+| 4 Diamond Rod | 2,000 CC, 40 diamond blocks |
+| 5 Netherite Rod | 2,000 CC, 9 netherite ingots, 16 diamond blocks, 5 offshore fish |
+| 6 Top Rod | 2,000 CC, 16 netherite ingots, 3 Legendary fish |
+
+### Aptitude
+
+Every rod has its own aptitude, a hidden limit on how far it can grow. It is fixed when you raise the rod to an iron rod.
+
+### Durability and repair
+
+Each fish you catch costs the rod 1 durability. A fish that escapes mid-fight costs 1 as well.
+
+The rod's description shows what is left, for example "残り 60 / 85 回" (60 of 85 left). In your inventory a bar appears under the rod, like on any other tool, and gets shorter as durability drops.
+
+At 0 the rod does not disappear. It stays in your inventory as a broken rod, and its description says it is broken until repaired. You cannot cast it until it is fixed, but its level, tier, type, parts, and bait are all kept.
+
+To fix it, press "Repair" in the rod screen. The repair cost depends on how much durability has been used. Repairing a rod after it has broken costs twice as much as usual, so you save money by fixing it before its durability reaches 0.
+
+### Types
+
+A rod of tier 2 or higher can have one type attached to match a fishing spot. Attach it in the rod screen. It costs 1,000 CC and 10 fish from the spot that type suits.
+
+| Type | Suits | Grows best in |
+|---|---|---|
+| Iso Rod | Seashore | More rare fish |
+| Fune Rod | Offshore | More large fish |
+| Keiryu Rod | River | Shorter waits |
+| Hera Rod | Lake | More rare and variant fish |
+| Ana Rod | Cave | More rare fish, breaks less easily |
+| Wakasagi Rod | Snowfield | Shorter waits, more variant fish |
+
+A type is strongest at the spot it suits.
+
+<Callout type="warn" title="A type cannot be changed">
+Choose one that fits the spot you visit most.
+</Callout>
+
+---
+
+## Parts and bait
+
+Attaching parts and bait to a rod gives fishing a small edge. Both are made at a crafting table. The order of the ingredients does not matter.
+
+In your inventory, hooks look like fishing hooks, lines look like spools, and bait looks like a small filled jar.
+
+<Callout type="info">
+Ingredients and the number of uses may be adjusted later.
+</Callout>
+
+### Attaching to a rod
+
+Hold the part or bait in your main hand and right-click. It attaches to a rod in your inventory, and one of the item in your hand is used up.
+
+It only attaches to a rod you have cast at least once.
+
+### If it won't attach
+
+- **Right-clicking does nothing**: if you are aiming at a block that reacts to right-clicks, such as a chest or door, the block acts first. Right-click toward the air. To attach while aiming at that block, crouch and right-click
+- **It attaches to the wrong rod**: your inventory is searched from the left of the hotbar, and the first rod found gets it. Put the rod you want in the leftmost hotbar slot
+- **You are holding a rod but it won't attach**: a rod that has not been cast yet cannot take parts. Cast it once, then attach
+
+### Parts
+
+There are two kinds of part: hooks and lines.
+
+- A tier 2 rod takes one part. A tier 3 or higher rod takes one hook and one line. Wooden rods take none
+- Swapping in another hook or line returns the old one to your inventory
+- You cannot attach the same part twice
+
+<img
+  src="/images/fishing/gear-parts.png"
+  alt="Parts in inventory slots. From the left: Iron Hook, Gold Hook, Redstone Hook, Double Hook, Sturdy Line, Thin Line"
+  width="650"
+  height="110"
+  style={{ maxWidth: '100%', height: 'auto', borderRadius: '8px' }}
+/>
+
+From the left: Iron Hook, Gold Hook, Redstone Hook, Double Hook, Sturdy Line, Thin Line
+
+| Name | Effect | Ingredients |
+|---|---|---|
+| Iron Hook | Sometimes a catch costs no durability, so repairs cost less too | 2 iron blocks, 1 diamond |
+| Gold Hook | Rare fish appear more often | 2 gold blocks, 2 diamonds |
+| Double Hook | Sometimes catches 2 fish | 3 diamonds, 1 emerald block, 4 amethyst shards |
+| Redstone Hook | A little more time to hook the fish | 2 redstone blocks, 2 diamonds |
+| Sturdy Line | Large fish appear more often | 4 string, 1 slime block, 1 diamond |
+| Thin Line | Waits are a little shorter | 4 string, 2 tinted glass, 1 diamond |
+
+### Bait
+
+A rod holds only one kind of bait at a time.
+
+- Each use reduces the remaining count. You can check what is left in the rod's description
+- You cannot switch to another bait until the current one is used up
+- Legendary Bait can only be attached to a Top Rod
+- One craft makes 3 bait. Legendary Bait makes 48
+
+<img
+  src="/images/fishing/gear-baits.png"
+  alt="Bait jars in inventory slots. From the left: All-purpose Bait, the six spot baits (Seashore, Offshore, River, Lake, Cave, Snowfield), Special Bait, Legendary Bait"
+  width="971"
+  height="110"
+  style={{ maxWidth: '100%', height: 'auto', borderRadius: '8px' }}
+/>
+
+From the left: All-purpose, Seashore, Offshore, River, Lake, Cave, Snowfield, Special, Legendary
+
+| Name | Effect | Uses | Ingredients |
+|---|---|---|---|
+| All-purpose Bait | Rare fish appear a little more often | 11 | 4 wheat, 2 ink sacs, 1 tinted glass |
+| Spot Bait (6 kinds) | At that spot, rare and large fish appear more often | 8 | 6 tinted glass, 1 emerald block, 2 of the item in the table below |
+| Special Bait | Variant fish appear more often | 11 | 3 tinted glass, 4 amethyst shards, 2 glow ink sacs |
+| Legendary Bait | Legendary and Nushi fish appear more often | 2 | 1 diamond block, 1 netherite scrap, 1 nautilus shell, 2 prismarine crystals |
+
+Each spot's bait uses one different ingredient.
+
+| Spot bait | Extra ingredient |
+|---|---|
+| Seashore Bait | Kelp |
+| Offshore Bait | Prismarine shard |
+| River Bait | Raw salmon |
+| Lake Bait | Lily pad |
+| Cave Bait | Glow ink sac |
+| Snowfield Bait | Snowball |
+
+---
+
+## Quests and tournaments
+
+### Daily quests
+
+`/fishing quest` shows today's three quests. Everyone gets the same ones, and they change every day at 4:00.
+
+They ask for things like catching a number of fish at a spot, catching a specific fish, or catching a high-star fish. Completing one pays CC. Rewards are 300, 500, and 700 CC per quest, up to 1,500 CC a day. Only fish that you catch and that enter your inventory count. Junk does not.
+
+### Weekend tournament
+
+| Item | Details |
+|---|---|
+| When | Saturday 21:00 for 60 minutes (planned) |
+| Category | Rotates weekly: biggest fish, number of catches, total weight, a chosen spot, or high-star fish |
+| Prizes | 1st 10,000 CC + 9 Special Bait, 2nd 6,000 CC + 6 Special Bait, 3rd 4,000 CC + 3 Special Bait, 4th to 10th 500 CC + 9 All-purpose Bait, 11th and below 3 All-purpose Bait |
+| Counting | Only fish you catch during the tournament and that enter your inventory. Junk does not count |
+| Not held if | Fewer than 3 players take part |
+| Current status | See `/fishing tournament` |
+
+Staff decide whether a tournament is held. Check the on-screen notice and announcements.
+
+---
+
+## Bedrock Edition differences
+
+Fishing and rod growth work the same on Bedrock. Only the look differs a little.
+
+- The reel screen is shown as a row of vertical bars. Colors and movement are the same
+- The catch result is shown in colored bold text
+- When the picture-style screen does not appear, `/fishing` opens an ordinary chest screen with the same layout
+
+---
+
+## Commands
+
+| Command | Description |
+|---|---|
+| `/fishing` (`/tsuri`) | Open the fishing menu (view rod, sell fish, fish book) |
+| `/fishing quest` | See today's quests |
+| `/fishing tournament` | See the tournament status |
+
+---
+
+## FAQ
+
+<Accordions>
+<Accordion title="I want to put enchantments on my rod">
+You can't. A rod's strength comes from its tier, level, type, and parts. Enchanting tables and anvils won't apply anything, and any enchantments already on a rod are removed. Enchantments such as Lure and Luck of the Sea have no effect either.
+</Accordion>
+<Accordion title="My rod can't be cast anymore">
+If the rod's description says it is broken, its durability is 0. The rod is not gone. You can fix it with [Durability and repair](#durability-and-repair).
+</Accordion>
+<Accordion title="I only catch junk">
+You may be fishing one place too much. Move to water a little farther away.
+</Accordion>
+<Accordion title="I can't open the rod screen">
+The rod screen only opens while you hold the rod in your main hand. Switch to it and open `/fishing` again. If it still fails, contact staff with the message that appears.
+</Accordion>
+<Accordion title="I can't craft a carrot on a stick">
+A rod you have cast even once can't be used as an ingredient in most recipes, including combining rods. Only a carrot on a stick can be made, and only from a wooden rod. Higher-tier rods can't be used, so you don't turn one into a stick by accident.
+</Accordion>
+</Accordions>
